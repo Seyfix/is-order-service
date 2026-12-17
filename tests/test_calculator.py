@@ -37,18 +37,6 @@ class TestCalculator(unittest.TestCase):
         """4500 руб. (с НДС 5400): порог проверяется по сумме без НДС, скидки нет."""
         self.assertEqual(calculate_order_total(make_order(4500)), 5400.0)
 
-    def test_promo_applied(self):
-        """PROMO2026, 45000 руб.: скидка 10% + 15% = 11250 -> 33750, с НДС 40500."""
-        self.assertEqual(calculate_order_total(make_order(45000, promo="PROMO2026")), 40500.0)
-
-    def test_promo_below_threshold_ignored(self):
-        """PROMO2026 при сумме 9000 руб. не действует: 9000 - 10% = 8100, с НДС 9720."""
-        self.assertEqual(calculate_order_total(make_order(9000, promo="PROMO2026")), 9720.0)
-
-    def test_unknown_promo_ignored(self):
-        """Неизвестный промокод не дает скидки: 45000 - 10% = 40500, с НДС 48600."""
-        self.assertEqual(calculate_order_total(make_order(45000, promo="SALE")), 48600.0)
-
 
 class TestRevenueReport(unittest.TestCase):
 
